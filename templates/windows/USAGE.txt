@@ -1,0 +1,310 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                 WHISPER PORTABLE - USAGE GUIDE                       ║
+║                     GPU Accelerated Version                          ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 MAIN SCRIPTS
+
+1. transcribe.bat          - Transcribe single-audio videos
+2. transcribe_track.bat    - Transcribe specific audio track from multi-audio videos
+3. list_tracks.bat         - List all audio tracks in a video
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 1. TRANSCRIBE.BAT - Single Audio Track Videos
+
+Usage:
+  transcribe.bat VIDEO [--language LANG] [--model MODEL] [OPTIONS]
+
+Parameters:
+  VIDEO           Path to video file (required)
+  --language      Language code (optional, auto-detect if not specified)
+  --model         Model name: tiny/base/small/medium/large-v3
+  --output_format Format: txt/srt/vtt/json (default: all formats)
+  --task          Task: transcribe (default) or translate (to English)
+
+Examples:
+
+Basic usage (auto-detect language, base model):
+  transcribe.bat video.mp4
+
+Specify language for better accuracy and speed:
+  transcribe.bat video.mp4 --language en
+
+Choose model for quality/speed balance:
+  transcribe.bat video.mp4 --language ru --model tiny
+  transcribe.bat video.mp4 --language en --model base
+  transcribe.bat video.mp4 --language de --model small
+  transcribe.bat video.mp4 --language fr --model medium
+  transcribe.bat video.mp4 --language ja --model large-v3
+
+Translate to English:
+  transcribe.bat video.mp4 --task translate
+
+Output only specific format:
+  transcribe.bat video.mp4 --language en --output_format srt
+  transcribe.bat video.mp4 --language ru --output_format txt --output_format srt
+
+Combined options:
+  transcribe.bat movie.mp4 --language en --model base --output_format srt
+
+Output files:
+  - video.txt  - Plain text transcription
+  - video.srt  - SubRip subtitles (most compatible)
+  - video.vtt  - WebVTT subtitles (for web)
+  - video.json - Full data with word-level timestamps
+  - video.tsv  - Tab-separated values
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎵 2. LIST_TRACKS.BAT - Show Audio Tracks
+
+Usage:
+  list_tracks.bat VIDEO
+
+Purpose:
+  Shows all audio tracks in a video file with their properties:
+  - Track number (for use with transcribe_track.bat)
+  - Codec (ac3, aac, mp3, etc.)
+  - Sample rate (48000 Hz, 44100 Hz, etc.)
+  - Channels (stereo, mono, 5.1, etc.)
+  - Language code (eng, rus, jpn, etc.)
+  - Track title (if available)
+
+Example:
+
+Command:
+  list_tracks.bat movie.mkv
+
+Output:
+  ============================================
+    Audio Tracks in: movie.mkv
+  ============================================
+
+  Analyzing...
+
+  1|ac3|48000|2|rus|Russian DVO
+  2|ac3|48000|2|rus|Russian Dub
+  3|ac3|48000|2|eng|English Original
+
+  ============================================
+
+  To transcribe a specific track:
+    transcribe_track.bat "movie.mkv" 0
+    transcribe_track.bat "movie.mkv" 0 --language en --model base
+
+Explanation:
+  Track 0 = First audio (1|ac3|...|rus|Russian DVO)
+  Track 1 = Second audio (2|ac3|...|rus|Russian Dub)
+  Track 2 = Third audio (3|ac3|...|eng|English Original)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎬 3. TRANSCRIBE_TRACK.BAT - Multi-Track Videos
+
+Usage:
+  transcribe_track.bat VIDEO TRACK [--language LANG] [--model MODEL] [OPTIONS]
+
+Parameters:
+  VIDEO           Path to video file (required)
+  TRACK           Track number from list_tracks.bat (required)
+  --language      Language code (recommended)
+  --model         Model name: tiny/base/small/medium/large-v3
+  --output_format Output format (default: all)
+
+Workflow:
+
+Step 1: Find track numbers
+  list_tracks.bat video.mkv
+
+Step 2: Transcribe the track you need
+  transcribe_track.bat video.mkv TRACK_NUMBER --language LANG --model MODEL
+
+Examples:
+
+Transcribe first audio track (Track 0):
+  transcribe_track.bat video.mkv 0 --language ru --model base
+
+Transcribe second audio track (Track 1):
+  transcribe_track.bat video.mkv 1 --language en --model base
+
+Transcribe third audio track (Track 2):
+  transcribe_track.bat video.mkv 2 --language en --model small
+
+Fast transcription with tiny model:
+  transcribe_track.bat series.mkv 2 --language en --model tiny
+
+High quality with large model:
+  transcribe_track.bat movie.mkv 0 --language ru --model large-v3
+
+Only SRT subtitles:
+  transcribe_track.bat video.mkv 1 --language en --output_format srt
+
+Output files (with track suffix):
+  - video_track0.txt
+  - video_track0.srt
+  - video_track0.vtt
+  - video_track0.json
+  - video_track0.tsv
+
+Real-world example:
+
+You have: series_s03e06.mkv with 3 audio tracks
+  Track 0 = Russian DVO
+  Track 1 = Russian Dub
+  Track 2 = English Original
+
+Commands:
+  # List all tracks first
+  list_tracks.bat series_s03e06.mkv
+
+  # Transcribe Russian DVO (Track 0)
+  transcribe_track.bat series_s03e06.mkv 0 --language ru --model base
+
+  # Transcribe English (Track 2)
+  transcribe_track.bat series_s03e06.mkv 2 --language en --model base
+
+Result:
+  - series_s03e06_track0.srt (Russian)
+  - series_s03e06_track2.srt (English)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ MODEL SELECTION GUIDE
+
+Model      Quality    GPU Time*   CPU Time*   Use Case
+─────────  ─────────  ──────────  ──────────  ─────────────────────────
+tiny       Basic      10-20 sec   2-5 min     Quick tests, drafts
+base       Good       30-60 sec   10-15 min   ⭐ Recommended default
+small      Better     1-2 min     20-40 min   Better accuracy needed
+medium     High       3-5 min     1-2 hours   Professional work
+large-v3   Best       5-10 min    3-5 hours   Maximum quality
+
+* For 10-minute video
+
+Recommendation:
+  - Start with 'base' model - best balance of speed and quality
+  - Use 'tiny' for testing or when speed is critical
+  - Use 'small' or 'medium' for important content
+  - Use 'large-v3' only when quality is absolutely critical
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🌍 LANGUAGE CODES
+
+Common languages:
+  en - English       ru - Русский      zh - 中文
+  es - Español       de - Deutsch      fr - Français
+  ja - 日本語         ko - 한국어        it - Italiano
+  pt - Português     ar - العربية      hi - हिन्दी
+  tr - Türkçe        pl - Polski       uk - Українська
+  nl - Nederlands    sv - Svenska      da - Dansk
+  no - Norsk         fi - Suomi        cs - Čeština
+
+Auto-detection:
+  Omit --language parameter for auto-detection
+  Note: Auto-detection is slower and may be less accurate
+
+Recommendation:
+  Always specify language when you know it for:
+  - Faster processing
+  - Better accuracy
+  - Proper word boundaries
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 TIPS & BEST PRACTICES
+
+1. GPU Acceleration
+   - Verify GPU is working: check_gpu.bat
+   - Should show "CUDA available: True"
+   - 10-50x faster than CPU
+
+2. Batch Processing
+   Create a batch file to process multiple videos:
+   
+   @echo off
+   for %%f in (*.mp4) do (
+       transcribe.bat "%%f" --language en --model base
+   )
+
+3. Processing Long Videos
+   - Use 'base' or 'small' models
+   - Ensure enough disk space for temporary files
+   - Close other GPU applications
+
+4. Multi-track Videos (MKV, AVI, etc.)
+   - Always use list_tracks.bat first
+   - Track numbers start from 0
+   - Use transcribe_track.bat for specific tracks
+
+5. Subtitle Synchronization
+   - Whisper subtitles are usually well-synchronized
+   - If needed, adjust timing in subtitle editor
+   - SRT format is most universally supported
+
+6. Output Formats
+   - SRT: Best for most video players
+   - VTT: Best for web browsers
+   - TXT: Plain text, no timestamps
+   - JSON: Full data for custom processing
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 UTILITY SCRIPTS
+
+check_gpu.bat
+  Purpose: Verify GPU and CUDA are working
+  Usage: check_gpu.bat
+  Output: Shows GPU name, CUDA version, PyTorch version
+
+upgrade_to_gpu.bat
+  Purpose: Upgrade from CPU to GPU version
+  Usage: upgrade_to_gpu.bat
+  Note: Downloads ~2.5 GB, requires internet and NVIDIA GPU
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❓ TROUBLESHOOTING
+
+Problem: "CUDA available: False"
+Solution: 
+  1. Update NVIDIA drivers from nvidia.com/drivers
+  2. Run upgrade_to_gpu.bat
+  3. Restart computer
+
+Problem: "No audio in this track" or "Track not found"
+Solution:
+  1. Run list_tracks.bat to see available tracks
+  2. Verify track number (starts from 0)
+  3. Check if file is corrupted
+
+Problem: Very slow processing
+Solution:
+  1. Check GPU with check_gpu.bat
+  2. Use smaller model (tiny or base)
+  3. Close other GPU applications
+  4. For CPU-only: use tiny model
+
+Problem: Out of memory
+Solution:
+  1. Use smaller model
+  2. Close other applications
+  3. Process shorter video segments
+
+Problem: Wrong language detected
+Solution:
+  Always specify --language parameter for best results
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📞 SUPPORT
+
+For issues, check:
+  1. This USAGE.txt file
+  2. QUICK_START.txt for quick reference
+  3. CHEATSHEET.txt for command examples
+
+Happy transcribing! 🎉

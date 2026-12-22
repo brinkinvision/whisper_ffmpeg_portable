@@ -1,0 +1,126 @@
+╔══════════════════════════════════════════════════════════╗
+║         WHISPER PORTABLE - COMMAND CHEATSHEET            ║
+╚══════════════════════════════════════════════════════════╝
+
+┌─ SINGLE AUDIO TRACK VIDEOS ───────────────────────────────┐
+│                                                            │
+│  transcribe.bat video.mp4                                  │
+│  transcribe.bat video.mp4 --language en                    │
+│  transcribe.bat video.mp4 --language ru --model base       │
+│  transcribe.bat video.mp4 --language en --model tiny       │
+│  transcribe.bat video.mp4 --language de --model small      │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+
+┌─ MULTI AUDIO TRACK VIDEOS ────────────────────────────────┐
+│                                                            │
+│  Step 1: List tracks                                       │
+│    list_tracks.bat video.mkv                               │
+│                                                            │
+│  Step 2: Transcribe specific track                         │
+│    transcribe_track.bat video.mkv 0 --language ru          │
+│    transcribe_track.bat video.mkv 1 --language en          │
+│    transcribe_track.bat video.mkv 2 --language en --model base │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+
+┌─ MODELS ──────────────────────────────────────────────────┐
+│                                                            │
+│  --model tiny    Fast, basic quality (10-20 sec GPU)       │
+│  --model base    ⭐ Recommended (30-60 sec GPU)            │
+│  --model small   Better quality (1-2 min GPU)              │
+│  --model medium  High quality (3-5 min GPU)                │
+│  --model large-v3  Best quality (5-10 min GPU)             │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+
+┌─ COMMON LANGUAGES ────────────────────────────────────────┐
+│                                                            │
+│  --language en   English     --language ru   Русский       │
+│  --language de   Deutsch     --language fr   Français      │
+│  --language es   Español     --language it   Italiano      │
+│  --language ja   日本語       --language zh   中文          │
+│  --language ko   한국어       --language pt   Português     │
+│  --language ar   العربية     --language hi   हिन्दी       │
+│  --language tr   Türkçe      --language pl   Polski        │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+
+┌─ OUTPUT FORMATS ──────────────────────────────────────────┐
+│                                                            │
+│  Default: Creates .txt, .srt, .vtt, .json, .tsv           │
+│                                                            │
+│  Specific format only:                                     │
+│    --output_format srt                                     │
+│    --output_format txt                                     │
+│    --output_format vtt                                     │
+│                                                            │
+│  Multiple formats:                                         │
+│    --output_format txt --output_format srt                 │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+
+┌─ COMMON SCENARIOS ────────────────────────────────────────┐
+│                                                            │
+│  English movie (best quality):                             │
+│    transcribe.bat movie.mp4 --language en --model base     │
+│                                                            │
+│  Quick test (fastest):                                     │
+│    transcribe.bat video.mp4 --language en --model tiny     │
+│                                                            │
+│  Professional transcription:                               │
+│    transcribe.bat video.mp4 --language en --model medium   │
+│                                                            │
+│  Multi-language video series:                              │
+│    list_tracks.bat episode.mkv                             │
+│    transcribe_track.bat episode.mkv 0 --language ru        │
+│    transcribe_track.bat episode.mkv 2 --language en        │
+│                                                            │
+│  Only subtitles (SRT):                                     │
+│    transcribe.bat video.mp4 --language en --output_format srt │
+│                                                            │
+│  Translate to English:                                     │
+│    transcribe.bat video.mp4 --task translate               │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+
+┌─ BATCH PROCESSING ────────────────────────────────────────┐
+│                                                            │
+│  Process all MP4 files in folder:                          │
+│    for %f in (*.mp4) do transcribe.bat "%f" --language en │
+│                                                            │
+│  Process all MKV files, track 2:                           │
+│    for %f in (*.mkv) do transcribe_track.bat "%f" 2 --language en │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+
+┌─ UTILITIES ───────────────────────────────────────────────┐
+│                                                            │
+│  check_gpu.bat          Check GPU status                   │
+│  list_tracks.bat        Show audio tracks                  │
+│  upgrade_to_gpu.bat     Upgrade to GPU version             │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+
+┌─ OUTPUT FILES ────────────────────────────────────────────┐
+│                                                            │
+│  Single track:                                             │
+│    video.txt, video.srt, video.vtt, video.json            │
+│                                                            │
+│  Multi-track:                                              │
+│    video_track0.txt, video_track0.srt, ...                │
+│    video_track2.txt, video_track2.srt, ...                │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+
+┌─ TIPS ────────────────────────────────────────────────────┐
+│                                                            │
+│  • Always specify language for better speed & accuracy     │
+│  • Use 'base' model for best balance                       │
+│  • Check GPU first: check_gpu.bat                          │
+│  • For multi-track: list_tracks.bat first!                 │
+│  • Close other GPU apps for max speed                      │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+
+For detailed help: See USAGE.txt
