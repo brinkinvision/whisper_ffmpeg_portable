@@ -108,6 +108,14 @@ if errorlevel 1 (
     echo WARNING: Failed to install whisper. You may need to install it manually.
 )
 
+REM Install Gradio for web interface
+echo.
+echo Installing Gradio for web interface...
+"%DIST_DIR%\python\python.exe" -m pip install gradio --no-warn-script-location --target "%DIST_DIR%\python\Lib\site-packages"
+if errorlevel 1 (
+    echo WARNING: Failed to install Gradio. Web interface will not work.
+)
+
 REM Copy models
 echo.
 echo [5/6] Copying Whisper models...
@@ -133,8 +141,9 @@ REM Utility scripts
 copy "%ROOT_DIR%\templates\windows\check_gpu.bat" "%DIST_DIR%\" /Y >nul
 copy "%ROOT_DIR%\templates\windows\upgrade_to_gpu.bat" "%DIST_DIR%\" /Y >nul
 
-REM Python helper if exists
-if exist "%ROOT_DIR%\templates\windows\*.py" copy "%ROOT_DIR%\templates\windows\*.py" "%DIST_DIR%\" /Y >nul
+REM Web interface files
+copy "%ROOT_DIR%\templates\windows\web_interface.py" "%DIST_DIR%\" /Y >nul
+copy "%ROOT_DIR%\templates\windows\start.bat" "%DIST_DIR%\" /Y >nul
 
 REM Documentation
 copy "%ROOT_DIR%\templates\windows\README.txt" "%DIST_DIR%\" /Y >nul
@@ -149,6 +158,9 @@ echo     - transcribe_track.bat (multi-track)
 echo     - list_tracks.bat (show tracks)
 echo     - check_gpu.bat (verify GPU)
 echo     - upgrade_to_gpu.bat (CPU to GPU)
+echo   Web Interface:
+echo     - start.bat (web interface launcher)
+echo     - web_interface.py (Gradio web UI)
 echo   Documentation:
 echo     - README.txt
 echo     - USAGE.txt
@@ -177,6 +189,7 @@ echo   !size! bytes
 echo.
 echo Next steps:
 echo   1. Navigate to: %DIST_DIR%
-echo   2. Run: run.bat video.mp4 --language ru
+echo   2. Console mode: run.bat video.mp4 --language ru
+echo   3. Web Interface: start.bat (opens in browser)
 echo.
 pause
