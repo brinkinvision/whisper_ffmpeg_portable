@@ -7,6 +7,7 @@ cd /d "%~dp0"
 set PATH=%~dp0python;%~dp0python\Scripts;%~dp0ffmpeg;%PATH%
 set HOME=%~dp0
 set USERPROFILE=%~dp0
+set PYTHONIOENCODING=utf-8
 
 if "%~1"=="" (
     echo ============================================

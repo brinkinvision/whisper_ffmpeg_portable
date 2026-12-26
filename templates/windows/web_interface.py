@@ -214,6 +214,8 @@ def transcribe_file(
         env = setup_environment()
         # Add variable to disable Python buffering
         env["PYTHONUNBUFFERED"] = "1"
+        # Force UTF-8 encoding for Windows console
+        env["PYTHONIOENCODING"] = "utf-8"
         
         process = subprocess.Popen(
             cmd,
